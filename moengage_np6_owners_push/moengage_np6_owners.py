@@ -180,9 +180,8 @@ def is_valid_row(row):
     owner_phone = str(row.get("ownerPhone", "")).strip()
     np_status = str(row.get("rejectReason", "")).strip()
     sub_state = str(row.get("subState", "")).strip()
-    is_np_match = np_status in ("NP4", "NP5", "NP6")
-    is_in_progress = "in progress" in sub_state.lower() and "reject" not in sub_state.lower()
-    if not owner_phone or (not is_np_match and not is_in_progress):
+    is_eligible = (np_status == "NP6") or (sub_state.upper() in ("NP4", "NP5"))
+    if not owner_phone or not is_eligible:
         return False
     if owner_phone[-10:] in uploaded_phones:
         return False
