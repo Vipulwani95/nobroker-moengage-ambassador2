@@ -179,14 +179,14 @@ today_str = datetime.now().strftime("%d-%b-%Y")
 def is_valid_row(row):
     owner_phone = str(row.get("ownerPhone", "")).strip()
     np_status = str(row.get("rejectReason", "")).strip()
-    if not owner_phone or np_status != "NP6":
+    if not owner_phone or np_status not in ("NP4", "NP5", "NP6"):
         return False
     if owner_phone[-10:] in uploaded_phones:
         return False
     return True
 
 pending_rows = [row for row in source_rows if is_valid_row(row)]
-print(f"🚀 Rows matching NP6 & eligible: {len(pending_rows)}")
+print(f"🚀 Rows matching NP4/NP5/NP6 & eligible: {len(pending_rows)}")
 
 if TEST_LIMIT and len(pending_rows) > TEST_LIMIT:
     pending_rows = pending_rows[:TEST_LIMIT]
