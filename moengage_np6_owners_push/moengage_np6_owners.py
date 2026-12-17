@@ -179,7 +179,10 @@ today_str = datetime.now().strftime("%d-%b-%Y")
 def is_valid_row(row):
     owner_phone = str(row.get("ownerPhone", "")).strip()
     np_status = str(row.get("rejectReason", "")).strip()
-    if not owner_phone or np_status not in ("NP4", "NP5", "NP6"):
+    sub_state = str(row.get("subState", "")).strip()
+    is_np_match = np_status in ("NP4", "NP5", "NP6")
+    is_in_progress = "in progress" in sub_state.lower() and "reject" not in sub_state.lower()
+    if not owner_phone or (not is_np_match and not is_in_progress):
         return False
     if owner_phone[-10:] in uploaded_phones:
         return False
